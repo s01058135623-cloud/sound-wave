@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pretendard: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-pretendard);
+    background-color: #121212;
+    color: #f3f4f6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 43, 226, 0.5);
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel-accent {
+  background: linear-gradient(135deg, rgba(138, 43, 226, 0.18) 0%, rgba(20, 16, 38, 0.6) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+/* Smooth eighth-note click feedback animation (1s brighten then darken & fade) */
+@keyframes eighth-note-container {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -45%, 0) scale(0.78);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(-50%, -56%, 0) scale(1.04);
+  }
+  55% {
+    opacity: 0.92;
+    transform: translate3d(-50%, -68%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -88%, 0) scale(0.88);
+  }
+}
+
+@keyframes eighth-note-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  28% {
+    opacity: 0.75;
+    transform: scale(1.15);
+  }
+  65% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes eighth-note-bright {
+  0% {
+    opacity: 0.35;
+  }
+  28% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-eighth-note {
+  will-change: transform, opacity;
+  animation: eighth-note-container 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-eighth-note-glow {
+  will-change: transform, opacity;
+  animation: eighth-note-glow 1000ms ease-in-out forwards;
+}
+
+.animate-eighth-note-bright {
+  will-change: opacity;
+  animation: eighth-note-bright 1000ms ease-in-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eighth-note,
+  .animate-eighth-note-glow,
+  .animate-eighth-note-bright {
+    animation-duration: 700ms;
+  }
+}
+
+
+

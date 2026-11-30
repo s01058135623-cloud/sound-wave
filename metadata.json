@@ -1,0 +1,6 @@
+{
+  "name": "SoundWave",
+  "description": "사용자 몰입형 맞춤 음악 스트리밍 웹 서비스. 감각적인 벤토 그리드 UI와 초고음질 무손실 사운드 플레이어.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
