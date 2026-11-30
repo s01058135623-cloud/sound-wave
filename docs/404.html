@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SoundWave - Redirecting...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var parts = l.pathname.split('/').filter(Boolean);
+        var target = l.hostname.endsWith('github.io') && parts.length > 0
+          ? '/' + parts[0] + '/'
+          : '/';
+        l.replace(l.origin + target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
