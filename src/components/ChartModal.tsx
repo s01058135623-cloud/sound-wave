@@ -1,7 +1,7 @@
 import React from 'react';
 import { X, Flame, Play, Pause, ArrowUpRight } from 'lucide-react';
 import { Track } from '../types/music';
-import { CHART_TRACKS } from '../data/mockTracks';
+import { EXTENDED_CHART_TRACKS } from '../data/mockTracks';
 
 interface ChartModalProps {
   isOpen: boolean;
@@ -20,88 +20,7 @@ export const ChartModal: React.FC<ChartModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
-  // Extended chart rankings for full modal experience
-  const extendedCharts = [
-    ...CHART_TRACKS,
-    {
-      id: 'chart-5',
-      rank: 5,
-      delta: '+3',
-      title: 'City Lights (Acoustic)',
-      artist: 'Hansol',
-      album: 'Seoul Unplugged',
-      duration: 198,
-      coverUrl: '/src/assets/images/bento_rainy_chill_1794209401570.jpg',
-      genre: 'Acoustic / Folk',
-      isHiRes: true,
-      bitrate: '24bit · 48kHz FLAC',
-    },
-    {
-      id: 'chart-6',
-      rank: 6,
-      delta: '0',
-      title: 'Deep Ocean Blue',
-      artist: 'Waveline',
-      album: 'Submerged',
-      duration: 215,
-      coverUrl: '/src/assets/images/hero_ambient_music_1794209399931.jpg',
-      genre: 'Electronic / Ambient',
-      isHiRes: true,
-      bitrate: '24bit · 96kHz Master',
-    },
-    {
-      id: 'chart-7',
-      rank: 7,
-      delta: '+4',
-      title: 'Retro Arcade Dream',
-      artist: 'Pixel Wave',
-      album: '8-Bit Memories',
-      duration: 182,
-      coverUrl: '/src/assets/images/bento_shoegaze_dream_1794209400447.jpg',
-      genre: 'Chiptune / Synthpop',
-      isHiRes: false,
-      bitrate: '16bit · 44.1kHz FLAC',
-    },
-    {
-      id: 'chart-8',
-      rank: 8,
-      delta: '-2',
-      title: 'Warm Coffee & You',
-      artist: 'Daydream Club',
-      album: 'Sunday Morning Coffee',
-      duration: 205,
-      coverUrl: '/src/assets/images/bento_artist_radar_1794209401482.jpg',
-      genre: 'Lo-Fi Jazz',
-      isHiRes: true,
-      bitrate: '24bit · 96kHz FLAC',
-    },
-    {
-      id: 'chart-9',
-      rank: 9,
-      delta: '+1',
-      title: 'Electric Silhouette',
-      artist: 'Neon Drive',
-      album: 'Midnight Tokyo',
-      duration: 228,
-      coverUrl: '/src/assets/images/hero_ambient_music_1794209399931.jpg',
-      genre: 'Synthwave',
-      isHiRes: true,
-      bitrate: '24bit · 96kHz Master',
-    },
-    {
-      id: 'chart-10',
-      rank: 10,
-      delta: 'NEW',
-      title: 'Ephemeral Echoes',
-      artist: 'Velvet Mirage',
-      album: 'Distorted Horizons',
-      duration: 265,
-      coverUrl: '/src/assets/images/bento_shoegaze_dream_1794209400447.jpg',
-      genre: 'Shoegaze',
-      isHiRes: true,
-      bitrate: '24bit · 96kHz FLAC',
-    },
-  ];
+  const extendedCharts = EXTENDED_CHART_TRACKS;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">

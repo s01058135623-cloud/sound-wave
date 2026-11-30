@@ -418,9 +418,9 @@ export default function App() {
               <span>24-bit / 96kHz Lossless Audio Certified</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-neutral-400">
-              <a href="#" className="hover:text-white transition-colors whitespace-nowrap">이용약관</a>
-              <a href="#" className="hover:text-white transition-colors whitespace-nowrap">개인정보처리방침</a>
-              <a href="#" className="hover:text-white transition-colors whitespace-nowrap">오디오 랩 라이선스</a>
+              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors whitespace-nowrap cursor-pointer">이용약관</button>
+              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors whitespace-nowrap cursor-pointer">개인정보처리방침</button>
+              <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors whitespace-nowrap cursor-pointer">오디오 랩 라이선스</button>
             </div>
           </footer>
         </main>
